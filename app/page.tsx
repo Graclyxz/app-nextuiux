@@ -1,58 +1,39 @@
-import {
-  Button,
-  Badge,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@nextui-ux/react";
+import Link from "next/link";
+import { Card, CardHeader, CardTitle, CardDescription } from "@nextui-ux/react";
+import { CodeBlock } from "@/components/docs/code-block";
+import { components } from "@/lib/nav";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-7 px-6 py-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-          app-nextuiux
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-16">
+      <section className="flex flex-col items-start gap-5">
+        <h1 className="text-4xl font-semibold tracking-tight text-foreground">
+          @nextui-ux/react
         </h1>
-        <p className="text-muted-foreground">
-          Consumiendo <code>@nextui-ux/react</code> como paquete instalado.
+        <p className="max-w-xl text-lg text-muted-foreground">
+          Librería de componentes themeable y accesible para Next.js. Esta app es la
+          documentación viva y el probador: cada componente con ejemplos en vivo y su API.
         </p>
-      </header>
+        <CodeBlock code={"npm i @nextui-ux/react"} />
+      </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Button</CardTitle>
-          <CardDescription>Intents y tamaños del contrato</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <Button intent="default">Default</Button>
-            <Button intent="secondary">Secondary</Button>
-            <Button intent="outline">Outline</Button>
-            <Button intent="ghost">Ghost</Button>
-            <Button intent="destructive">Destructive</Button>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Badge</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-3">
-          <Badge intent="default">Default</Badge>
-          <Badge intent="secondary">Secondary</Badge>
-          <Badge intent="outline">Outline</Badge>
-          <Badge intent="ghost">Ghost</Badge>
-          <Badge intent="destructive">Destructive</Badge>
-        </CardContent>
-      </Card>
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold text-foreground">Componentes</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {components.map((item) => (
+            <Link key={item.slug} href={`/docs/${item.slug}`} className="group">
+              <Card className="h-full transition-colors group-hover:border-ring">
+                <CardHeader>
+                  <CardTitle>{item.title}</CardTitle>
+                  <CardDescription>
+                    {item.status === "ready" ? "Documentado" : "Próximamente"}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
