@@ -11,10 +11,10 @@ export function PropsTable({ rows }: { rows: PropRow[] }) {
       <table className="w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border text-muted-foreground">
-            <th className="p-3 font-medium">Prop</th>
-            <th className="p-3 font-medium">Type</th>
-            <th className="p-3 font-medium">Default</th>
-            <th className="p-3 font-medium">Description</th>
+            <th scope="col" className="p-3 font-medium">Prop</th>
+            <th scope="col" className="p-3 font-medium">Type</th>
+            <th scope="col" className="p-3 font-medium">Default</th>
+            <th scope="col" className="p-3 font-medium">Description</th>
           </tr>
         </thead>
         <tbody>

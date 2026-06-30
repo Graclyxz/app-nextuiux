@@ -8,11 +8,13 @@ export function ComponentPreview({ code, children }: { code: string; children: R
 
   return (
     <div className="overflow-hidden rounded-lg border border-border">
-      <div className="flex gap-1 border-b border-border bg-background p-1">
+      <div role="tablist" className="flex gap-1 border-b border-border bg-background p-1">
         {(['preview', 'code'] as const).map((t) => (
           <button
             key={t}
             type="button"
+            role="tab"
+            aria-selected={tab === t}
             onClick={() => setTab(t)}
             className={`rounded-md px-3 py-1 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               tab === t ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
