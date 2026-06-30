@@ -9,7 +9,7 @@ export default function ButtonPage() {
     <article className="flex flex-col gap-10">
       <DocPageHeader
         title="Button"
-        description="Clickable action element with five intents, four sizes, and asChild composition."
+        description="Clickable action element with five intents, a full size scale, and asChild composition."
       />
 
       <section className="flex flex-col gap-3">

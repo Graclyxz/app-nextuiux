@@ -1,13 +1,33 @@
 @import "tailwindcss";
 
-/* Design tokens (--background, --foreground, --primary, --ring, ...) and the
-   theme definitions live in @nextui-ux/react/styles.css, imported in
-   app/layout.tsx. Do NOT redefine them here — the library owns the token
-   contract, and theme switching is driven by `data-theme` via ThemeProvider. */
+/* The library (@nextui-ux/react/styles.css, imported in app/layout.tsx) owns the
+   token VALUES (:root + [data-theme] CSS variables) and theme switching. We register
+   the token -> utility mapping here so the app's own Tailwind can generate any
+   semantic utility we use in this app (bg-muted, border-ring, opacity modifiers, ...).
+   We do NOT redefine the token values — only map them to color utilities. */
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
 }
 
 body {
