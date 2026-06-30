@@ -17,11 +17,12 @@ export function ThemeSwitcher() {
   useEffect(() => setMounted(true), [])
 
   return (
-    <div className="flex gap-1">
+    <div role="group" aria-label="Theme" className="flex gap-1">
       {THEMES.map((t) => (
         <Button
           key={t.id}
           intent={mounted && theme === t.id ? 'default' : 'ghost'}
+          aria-pressed={mounted && theme === t.id}
           size="sm"
           onClick={() => setTheme(t.id)}
         >
